@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #FF385C;
+  --color-brand-hover: #E61E4D;
+  --color-neutral-dark: var(--foreground);
+  --color-neutral-light: var(--text-light);
+  --color-neutral-border: var(--border-color);
+  --color-neutral-bg: var(--bg-light);
+  --color-card: var(--bg-card);
+  
+  --shadow-airbnb: 0 1px 2px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.05);
+  --shadow-airbnb-hover: 0 2px 4px rgba(0, 0, 0, 0.18), 0 6px 20px rgba(0, 0, 0, 0.09);
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #222222;
+  --text-light: #717171;
+  --border-color: #DDDDDD;
+  --bg-light: #F7F7F7;
+  --bg-card: #ffffff;
+}
+
+/* Dark mode theme overrides */
+.dark {
+  --background: #0f0f0f;
+  --foreground: #f5f5f5;
+  --text-light: #a3a3a3;
+  --border-color: #2a2a2a;
+  --bg-light: #161616;
+  --bg-card: #1f1f1f;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Custom styles for clean calendar inputs */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  filter: invert(0.3);
+}
+
+.dark input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.8);
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom styling for floating components */
+.sticky-widget {
+  position: sticky;
+  top: 100px;
+}
+
+/* Leaflet maps custom dark theme tile filter */
+.dark .leaflet-tile-container {
+  filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+}
+
+/* ==========================================================================
+   Global Dark Mode Override Rules for Hardcoded Tailwind Light Mode Classes
+   ========================================================================== */
+
+/* 1. Force background cards and white elements to dark card color */
+.dark .bg-white {
+  background-color: var(--bg-card) !important;
+}
+
+/* 2. Force hardcoded text-black and neutral-dark elements to light text color */
+.dark .text-black, 
+.dark .text-neutral-dark {
+  color: var(--foreground) !important;
+}
+
+/* 3. Adjust borders dynamically in dark mode */
+.dark .border-neutral-border {
+  border-color: var(--border-color) !important;
+}
+
+/* 4. Fix Leaflet Map Popups color visibility */
+.dark .leaflet-popup-content-wrapper {
+  background-color: var(--bg-card) !important;
+  color: var(--foreground) !important;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5) !important;
+}
+
+.dark .leaflet-popup-tip {
+  background-color: var(--bg-card) !important;
+  border-left: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.dark .leaflet-popup-content p {
+  color: var(--text-light) !important;
+}
+
+.dark .leaflet-popup-content a {
+  color: var(--foreground) !important;
+}
+
+/* 5. Fix form fields background, text and border in dark mode (Modals and inputs) */
+.dark input, 
+.dark select, 
+.dark textarea {
+  background-color: var(--bg-light) !important;
+  color: var(--foreground) !important;
+  border-color: var(--border-color) !important;
+}
+
+.dark input:focus, 
+.dark select:focus, 
+.dark textarea:focus {
+  border-color: #FF385C !important;
+}
+
+.dark option {
+  background-color: var(--bg-card) !important;
+  color: var(--foreground) !important;
+}
+
+/* 6. Custom Mouse Cursor adjustments (hide default arrow cursor on desktop pointer devices) */
+@media (pointer: fine) {
+  body, 
+  a, 
+  button, 
+  select, 
+  input, 
+  textarea, 
+  [role="button"], 
+  .cursor-pointer,
+  .leaflet-interactive,
+  .leaflet-container {
+    cursor: none !important;
+  }
+}
+
